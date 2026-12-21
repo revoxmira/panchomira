@@ -5,265 +5,453 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Tus apps</title>
+    <title>Utilidades WebApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #e9f6f1;
-        --bg-2: #f7fcfa;
+        --bg: #f4f6f8;
         --card: #ffffff;
-        --ink: #0b2239;
-        --ink-2: #486274;
-        --line: #d7e9e1;
-        --navy: #0b2a4a;
-        --turq: #0e9aa7;
-        --orange: #f26d21;
-        --shadow: 0 10px 30px rgba(11, 42, 74, 0.08);
-        --shadow-hover: 0 16px 38px rgba(11, 42, 74, 0.14);
+        --ink: #0a1622;
+        --ink-2: #4c5d6d;
+        --line: #d9e1e8;
+        --grid-line: rgba(10, 22, 34, 0.055);
+        --accent: #0e7c86;
+        --on-accent: #ffffff;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #071826;
-          --bg-2: #0a2236;
-          --card: #0e2c44;
-          --ink: #f2f8fb;
-          --ink-2: #a9c2d1;
-          --line: #1d425e;
-          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-          --shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.45);
+          --bg: #070d14;
+          --card: #0d1722;
+          --ink: #eef4f8;
+          --ink-2: #9db0bf;
+          --line: #1e2e3d;
+          --grid-line: rgba(238, 244, 248, 0.05);
+          --accent: #2bb3c0;
         }
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 340px);
+        font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(var(--grid-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        background-size: 72px 72px;
         color: var(--ink);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       main {
-        max-width: 980px;
+        max-width: 1180px;
         margin: 0 auto;
-        padding: 28px 18px 44px;
+        padding: 26px 20px 48px;
       }
-      header { padding: 6px 2px 22px; }
+
+      /* ---------- Cabecera ---------- */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 2px solid var(--ink);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .topbar .brand { display: inline-flex; align-items: center; gap: 10px; }
+      .topbar .dot {
+        width: 11px; height: 11px; border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+      }
+      .topbar .where { color: var(--ink-2); text-align: right; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding: 44px 0 38px;
+      }
       h1 {
         margin: 0;
-        font-size: clamp(1.75rem, 5.5vw, 2.6rem);
-        line-height: 1.12;
-        letter-spacing: -0.02em;
-        font-weight: 800;
+        font-size: clamp(3.1rem, 11.5vw, 7.2rem);
+        line-height: 0.92;
+        font-weight: 850;
+        font-stretch: 118%;
+        letter-spacing: -0.015em;
+        text-transform: uppercase;
       }
-      h1 .accent { color: var(--turq); }
+      h1 .line2 {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 2.5px var(--ink);
+      }
+      h1 .reg {
+        font-size: 0.28em;
+        font-weight: 600;
+        vertical-align: super;
+        -webkit-text-stroke: 0;
+        color: var(--accent);
+        letter-spacing: 0;
+      }
+      .hero-side { align-self: end; max-width: 30em; }
       .intro {
-        margin: 10px 0 0;
-        font-size: 1.05rem;
-        line-height: 1.5;
+        margin: 0;
+        font-size: 1.12rem;
+        line-height: 1.55;
         color: var(--ink-2);
-        max-width: 34em;
       }
+      .intro strong { color: var(--ink); font-weight: 700; }
       .checked {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        margin-top: 16px;
-        padding: 8px 14px;
-        min-height: 36px;
-        border: 1px solid var(--line);
+        gap: 9px;
+        margin-top: 20px;
+        padding: 9px 15px 9px 12px;
+        min-height: 40px;
+        border: 1.5px solid var(--ink);
         border-radius: 999px;
         background: var(--card);
-        font-size: 0.9rem;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8rem;
         font-weight: 600;
-        color: var(--ink-2);
+        letter-spacing: 0.02em;
       }
-      .checked svg { flex: none; color: #1a9e6b; }
+      .checked svg { flex: none; color: #14915f; }
+
+      /* ---------- Cinta ---------- */
+      .ticker {
+        overflow: hidden;
+        border-top: 1.5px solid var(--ink);
+        border-bottom: 1.5px solid var(--ink);
+        padding: 11px 0;
+        margin-bottom: 34px;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      }
+      .ticker-track {
+        display: flex;
+        width: max-content;
+        animation: ticker 30s linear infinite;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .ticker-track span { padding-right: 14px; }
+      .ticker-track .sep { color: var(--accent); }
+      @keyframes ticker { to { transform: translateX(-50%); } }
+
+      /* ---------- Tarjetas ---------- */
       .grid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 16px;
       }
-      @media (min-width: 720px) {
-        main { padding: 40px 28px 56px; }
-        .grid { grid-template-columns: 1fr 1fr; gap: 20px; }
-        .card.wide { grid-column: 1 / -1; }
-      }
       .card {
+        position: relative;
         display: flex;
-        align-items: center;
-        gap: 18px;
-        min-height: 128px;
-        padding: 22px;
-        border-radius: 24px;
+        flex-direction: column;
+        gap: 14px;
+        min-height: 208px;
+        padding: 24px;
+        border-radius: 22px;
         background: var(--card);
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow);
+        border: 1.5px solid var(--line);
         color: inherit;
         text-decoration: none;
+        overflow: hidden;
         -webkit-tap-highlight-color: transparent;
-        transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+        transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        right: -46px;
+        bottom: -46px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 1.5px solid color-mix(in srgb, var(--c) 35%, transparent);
+        transition: transform 320ms ease, border-color 220ms ease;
+        pointer-events: none;
       }
       .card:hover, .card:focus-visible {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-hover);
+        background: var(--c);
         border-color: var(--c);
+        color: #fff;
+        transform: translateY(-3px);
         outline: none;
       }
+      .card:hover::after, .card:focus-visible::after {
+        transform: scale(1.55);
+        border-color: rgba(255, 255, 255, 0.4);
+      }
       .card:active { transform: translateY(0) scale(0.99); }
+
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .meta {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+        transition: color 220ms ease;
+      }
+      .meta .num { color: var(--c); transition: color 220ms ease; }
       .icon {
         flex: none;
-        width: 68px;
-        height: 68px;
-        border-radius: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
         display: grid;
         place-items: center;
         color: #fff;
         background: linear-gradient(140deg, var(--c1), var(--c2));
+        transition: background 220ms ease, color 220ms ease;
       }
-      .icon svg { width: 36px; height: 36px; }
-      .body { flex: 1 1 auto; min-width: 0; }
+      .icon svg { width: 32px; height: 32px; }
+      .card:hover .icon, .card:focus-visible .icon {
+        background: rgba(255, 255, 255, 0.18);
+      }
       .name {
-        margin: 0;
-        font-size: 1.3rem;
-        line-height: 1.2;
+        display: block;
+        margin-top: auto;
+        font-size: 1.65rem;
+        line-height: 1.08;
         font-weight: 800;
+        font-stretch: 110%;
         letter-spacing: -0.01em;
       }
       .desc {
-        margin: 6px 0 0;
+        display: block;
+        margin-top: 8px;
         font-size: 1rem;
-        line-height: 1.45;
+        line-height: 1.5;
         color: var(--ink-2);
+        max-width: 34em;
+        transition: color 220ms ease;
+      }
+      .card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        transition: border-color 220ms ease;
       }
       .url {
-        margin: 10px 0 0;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
         font-size: 0.85rem;
         font-weight: 600;
         color: var(--c);
         overflow-wrap: anywhere;
+        transition: color 220ms ease;
       }
       .open {
         flex: none;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         min-height: 44px;
-        padding: 10px 16px;
+        padding: 10px 18px;
         border-radius: 999px;
-        background: var(--c);
-        color: #fff;
+        background: var(--ink);
+        color: var(--bg);
         font-size: 0.95rem;
         font-weight: 700;
         white-space: nowrap;
+        transition: background-color 220ms ease, color 220ms ease;
       }
-      .open svg { width: 16px; height: 16px; }
-      @media (max-width: 460px) {
-        .card { gap: 14px; padding: 18px; min-height: 116px; }
-        .icon { width: 56px; height: 56px; border-radius: 16px; }
-        .icon svg { width: 30px; height: 30px; }
-        .name { font-size: 1.15rem; }
-        .desc { font-size: 0.95rem; }
-        .open { padding: 10px 12px; }
-        .open .open-text { display: none; }
-      }
+      .open svg { width: 16px; height: 16px; transition: transform 220ms ease; }
+      .card:hover .open, .card:focus-visible .open { background: #fff; color: var(--c); }
+      .card:hover .open svg, .card:focus-visible .open svg { transform: translateX(3px); }
+      .card:hover .meta, .card:focus-visible .meta,
+      .card:hover .meta .num, .card:focus-visible .meta .num { color: rgba(255, 255, 255, 0.85); }
+      .card:hover .desc, .card:focus-visible .desc { color: rgba(255, 255, 255, 0.92); }
+      .card:hover .url, .card:focus-visible .url { color: #fff; }
+      .card:hover .card-foot, .card:focus-visible .card-foot { border-top-color: rgba(255, 255, 255, 0.35); }
+
       footer {
-        margin-top: 26px;
-        text-align: center;
-        font-size: 0.9rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 20px;
+        margin-top: 36px;
+        padding-top: 18px;
+        border-top: 2px solid var(--ink);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         color: var(--ink-2);
       }
+
+      @media (min-width: 760px) {
+        main { padding: 36px 36px 60px; }
+        .hero { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 40px; padding: 60px 0 48px; }
+        h1 { font-size: clamp(3.2rem, 7vw, 6.1rem); white-space: nowrap; }
+        .grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card.wide { grid-column: 1 / -1; min-height: 196px; }
+        .card.wide .name { font-size: 2rem; }
+      }
+      @media (max-width: 460px) {
+        main { padding: 20px 16px 40px; }
+        .hero { padding: 34px 0 30px; }
+        h1 .line2 { -webkit-text-stroke-width: 1.8px; }
+        .card { min-height: 196px; padding: 20px; }
+        .icon { width: 52px; height: 52px; border-radius: 15px; }
+        .icon svg { width: 28px; height: 28px; }
+        .name { font-size: 1.45rem; }
+        .open { padding: 10px 14px; }
+        .topbar .where { display: none; }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .card { transition: none; }
+        .ticker-track { animation: none; }
+        .card, .card::after, .open svg { transition: none; }
         .card:hover, .card:focus-visible, .card:active { transform: none; }
+        .card:hover::after, .card:focus-visible::after { transform: none; }
       }
     </style>
   </head>
   <body>
     <main>
-      <header>
-        <h1>Tus seis apps, <span class="accent">en un solo sitio</span></h1>
-        <p class="intro">Toca una tarjeta para abrir la app. Todas están publicadas y funcionando.</p>
-        <span class="checked">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.15"/><path d="m8 12.5 2.6 2.6L16 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Enlaces comprobados el 20 de diciembre de 2026
-        </span>
+      <div class="topbar">
+        <span class="brand"><span class="dot" aria-hidden="true"></span>panchomira.es</span>
+        <span class="where">Radio · Audio · Cultura</span>
+      </div>
+
+      <header class="hero">
+        <h1>Utilidades<span class="line2">WebApp<span class="reg">®</span></span></h1>
+        <div class="hero-side">
+          <p class="intro"><strong>Seis herramientas en un solo sitio.</strong> Toca una tarjeta para abrir la app; todas están publicadas y funcionando.</p>
+          <span class="checked">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.15"/><path d="m8 12.5 2.6 2.6L16 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Enlaces comprobados el 20 de diciembre de 2026
+          </span>
+        </div>
       </header>
 
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>RadioMix</span><span class="sep">✦</span><span>ReVoxMix</span><span class="sep">✦</span><span>RNE Radio</span><span class="sep">✦</span><span>AudioClean Studio</span><span class="sep">✦</span><span>OndaStudio</span><span class="sep">✦</span><span>Agenda de Alicante</span><span class="sep">✦</span>
+          <span>RadioMix</span><span class="sep">✦</span><span>ReVoxMix</span><span class="sep">✦</span><span>RNE Radio</span><span class="sep">✦</span><span>AudioClean Studio</span><span class="sep">✦</span><span>OndaStudio</span><span class="sep">✦</span><span>Agenda de Alicante</span><span class="sep">✦</span>
+        </div>
+      </div>
+
       <div class="grid">
-        <a class="card" style="--c:#0e9aa7;--c1:#0b2a4a;--c2:#0e9aa7" href="https://radiomix.panchomira.es/" target="_blank" rel="noopener">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 4v16M12 4v16M19 4v16"/><rect x="2.8" y="13" width="4.4" height="3" rx="1" fill="currentColor" stroke="none"/><rect x="9.8" y="7" width="4.4" height="3" rx="1" fill="currentColor" stroke="none"/><rect x="16.8" y="10.5" width="4.4" height="3" rx="1" fill="currentColor" stroke="none"/></svg>
+        <a class="card" style="--c:#0b7c8c;--c1:#0b2a4a;--c2:#0e9aa7" href="https://radiomix.panchomira.es/" target="_blank" rel="noopener">
+          <span class="card-top">
+            <span class="meta"><span class="num">01</span> — Mezcla de emisoras</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 4v16M12 4v16M19 4v16"/><rect x="2.8" y="13" width="4.4" height="3" rx="1" fill="currentColor" stroke="none"/><rect x="9.8" y="7" width="4.4" height="3" rx="1" fill="currentColor" stroke="none"/><rect x="16.8" y="10.5" width="4.4" height="3" rx="1" fill="currentColor" stroke="none"/></svg>
+            </span>
           </span>
-          <span class="body">
-            <span class="name">RadioMix</span>
-            <span class="desc" style="display:block">Mezclador de emisoras de audio optimizado para iPad y PC.</span>
-            <span class="url" style="display:block">radiomix.panchomira.es</span>
+          <span class="name">RadioMix</span>
+          <span class="desc">Mezclador de emisoras de audio optimizado para iPad y PC.</span>
+          <span class="card-foot">
+            <span class="url">radiomix.panchomira.es</span>
+            <span class="open">Abrir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
-          <span class="open"><span class="open-text">Abrir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
 
-        <a class="card" style="--c:#7c4dff;--c1:#2a1a5e;--c2:#7c4dff" href="https://revoxmix.panchomira.es/" target="_blank" rel="noopener">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21v-8"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/><path d="M8.6 6.6a4.8 4.8 0 0 0 0 6.8M15.4 6.6a4.8 4.8 0 0 1 0 6.8M6 4a8.5 8.5 0 0 0 0 12M18 4a8.5 8.5 0 0 1 0 12"/></svg>
+        <a class="card" style="--c:#6a3df0;--c1:#2a1a5e;--c2:#7c4dff" href="https://revoxmix.panchomira.es/" target="_blank" rel="noopener">
+          <span class="card-top">
+            <span class="meta"><span class="num">02</span> — Radio · Alicante</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21v-8"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/><path d="M8.6 6.6a4.8 4.8 0 0 0 0 6.8M15.4 6.6a4.8 4.8 0 0 1 0 6.8M6 4a8.5 8.5 0 0 0 0 12M18 4a8.5 8.5 0 0 1 0 12"/></svg>
+            </span>
           </span>
-          <span class="body">
-            <span class="name">ReVoxMix</span>
-            <span class="desc" style="display:block">Radio online de la provincia de Alicante.</span>
-            <span class="url" style="display:block">revoxmix.panchomira.es</span>
+          <span class="name">ReVoxMix</span>
+          <span class="desc">Radio online de la provincia de Alicante.</span>
+          <span class="card-foot">
+            <span class="url">revoxmix.panchomira.es</span>
+            <span class="open">Abrir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
-          <span class="open"><span class="open-text">Abrir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
 
-        <a class="card" style="--c:#d81f3e;--c1:#8f0f28;--c2:#e83a55" href="https://rne.panchomira.es/" target="_blank" rel="noopener">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+        <a class="card" style="--c:#c21837;--c1:#8f0f28;--c2:#e83a55" href="https://rne.panchomira.es/" target="_blank" rel="noopener">
+          <span class="card-top">
+            <span class="meta"><span class="num">03</span> — Radio y televisión</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+            </span>
           </span>
-          <span class="body">
-            <span class="name">RNE Radio</span>
-            <span class="desc" style="display:block">Las emisoras de RNE, cámaras de estudio y canales TVE.</span>
-            <span class="url" style="display:block">rne.panchomira.es</span>
+          <span class="name">RNE Radio</span>
+          <span class="desc">Las emisoras de RNE, cámaras de estudio y canales TVE.</span>
+          <span class="card-foot">
+            <span class="url">rne.panchomira.es</span>
+            <span class="open">Abrir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
-          <span class="open"><span class="open-text">Abrir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
 
-        <a class="card" style="--c:#12805c;--c1:#06392a;--c2:#17a97c" href="https://audioclean.panchomira.es/" target="_blank" rel="noopener">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4.5v15M16 8v8M20 10.5v3"/></svg>
+        <a class="card" style="--c:#0f7a55;--c1:#06392a;--c2:#17a97c" href="https://audioclean.panchomira.es/" target="_blank" rel="noopener">
+          <span class="card-top">
+            <span class="meta"><span class="num">04</span> — Audio · Restauración</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4.5v15M16 8v8M20 10.5v3"/></svg>
+            </span>
           </span>
-          <span class="body">
-            <span class="name">AudioClean Studio</span>
-            <span class="desc" style="display:block">Limpia y restaura audio y voz en local, en tu propio dispositivo.</span>
-            <span class="url" style="display:block">audioclean.panchomira.es</span>
+          <span class="name">AudioClean Studio</span>
+          <span class="desc">Limpia y restaura audio y voz en local, en tu propio dispositivo.</span>
+          <span class="card-foot">
+            <span class="url">audioclean.panchomira.es</span>
+            <span class="open">Abrir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
-          <span class="open"><span class="open-text">Abrir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
 
-        <a class="card" style="--c:#0f766e;--c1:#062a30;--c2:#14b8a6" href="https://revoxstudio.panchomira.es/" target="_blank" rel="noopener">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c2-4.5 4-4.5 6 0s4 4.5 6 0 4-4.5 7 0"/><circle cx="19.5" cy="5" r="2.2" fill="#ff5a4e" stroke="none"/></svg>
+        <a class="card" style="--c:#0b6e63;--c1:#062a30;--c2:#14b8a6" href="https://revoxstudio.panchomira.es/" target="_blank" rel="noopener">
+          <span class="card-top">
+            <span class="meta"><span class="num">05</span> — Audio · Crónicas</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c2-4.5 4-4.5 6 0s4 4.5 6 0 4-4.5 7 0"/><circle cx="19.5" cy="5" r="2.2" fill="#ff5a4e" stroke="none"/></svg>
+            </span>
           </span>
-          <span class="body">
-            <span class="name">OndaStudio</span>
-            <span class="desc" style="display:block">Editor de audio para crónicas: graba, corta, monta con cartucheras y exporta.</span>
-            <span class="url" style="display:block">revoxstudio.panchomira.es</span>
+          <span class="name">OndaStudio</span>
+          <span class="desc">Editor de audio para crónicas: graba, corta, monta con cartucheras y exporta.</span>
+          <span class="card-foot">
+            <span class="url">revoxstudio.panchomira.es</span>
+            <span class="open">Abrir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
-          <span class="open"><span class="open-text">Abrir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
 
-        <a class="card" style="--c:#f26d21;--c1:#0b2a4a;--c2:#128a96" href="https://agenda.panchomira.es/" target="_blank" rel="noopener">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M15.5 18.2v-4.6l3-1v4.6" stroke="#ffb37e"/><circle cx="13.8" cy="18.2" r="1.7" fill="#ffb37e" stroke="none"/><circle cx="16.8" cy="17.2" r="1.7" fill="#ffb37e" stroke="none"/></svg>
+        <a class="card wide" style="--c:#c2520f;--c1:#0b2a4a;--c2:#128a96" href="https://agenda.panchomira.es/" target="_blank" rel="noopener">
+          <span class="card-top">
+            <span class="meta"><span class="num">06</span> — Cultura · Alicante</span>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M15.5 18.2v-4.6l3-1v4.6" stroke="#ffb37e"/><circle cx="13.8" cy="18.2" r="1.7" fill="#ffb37e" stroke="none"/><circle cx="16.8" cy="17.2" r="1.7" fill="#ffb37e" stroke="none"/></svg>
+            </span>
           </span>
-          <span class="body">
-            <span class="name">Agenda de ocio y cultura de Alicante y provincia</span>
-            <span class="desc" style="display:block">Conciertos y actos artísticos en los 141 pueblos de la provincia, actualizada cada día.</span>
-            <span class="url" style="display:block">agenda.panchomira.es</span>
+          <span class="name">Agenda de ocio y cultura de Alicante y provincia</span>
+          <span class="desc">Conciertos y actos artísticos en los 141 pueblos de la provincia, actualizada cada día.</span>
+          <span class="card-foot">
+            <span class="url">agenda.panchomira.es</span>
+            <span class="open">Abrir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </span>
-          <span class="open"><span class="open-text">Abrir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
 
-      <footer>Cada app se abre en una pestaña nueva.</footer>
+      <footer>
+        <span>panchomira.es</span>
+        <span>Cada app se abre en una pestaña nueva</span>
+      </footer>
     </main>
   </body>
 </html>
