@@ -1,7 +1,7 @@
 import re, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
-urls=['tv','quantum','revoxstudio','convertidor','herramientas','audioclean','revoxmix','radiomix','rne','voz','camara','bitrate','codecs','teleprompter','agenda']
+urls=['tv','quantum','revoxstudio','convertidor','herramientas','audioclean','revoxmix','radiomix','rne','voz','bitrate','codecs','teleprompter','silencios','espacial','agenda']
 fallos=[]
 for u in urls:
     url=f'https://{u}.panchomira.es/'
