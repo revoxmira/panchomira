@@ -1,0 +1,35 @@
+name: Descomprimir portada listas
+on:
+  push:
+    paths:
+      - 'portada-listas.zip'
+permissions:
+  contents: write
+jobs:
+  descomprimir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir y publicar archivos
+        run: |
+          mkdir -p /tmp/sitio
+          unzip -o portada-listas.zip -d /tmp/sitio
+          rm portada-listas.zip
+          rm -rf /tmp/sitio/__MACOSX
+          if [ ! -f /tmp/sitio/index.html ]; then
+            unica=$(find /tmp/sitio -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            total=$(find /tmp/sitio -mindepth 1 -maxdepth 1 | wc -l)
+            if [ "$total" -eq 1 ] && [ -n "$unica" ] && [ -f "$unica/index.html" ]; then
+              mv "$unica" /tmp/contenido
+              mkdir -p /tmp/sitio2
+              cp -a /tmp/contenido/. /tmp/sitio2/
+              rm -rf /tmp/sitio
+              mv /tmp/sitio2 /tmp/sitio
+            fi
+          fi
+          cp -a /tmp/sitio/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Actualizar portada con conversor de listas" || echo "Sin cambios"
+          git push
