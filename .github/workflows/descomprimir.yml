@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'portada-video.zip'
+      - 'portada-31-corregida.zip'
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,8 +14,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Descomprimir en raiz
         run: |
-          unzip -o portada-video.zip -d .
-          rm portada-video.zip
+          for zip in portada-video.zip portada-31-corregida.zip; do
+            if [ -f "$zip" ]; then
+              unzip -o "$zip" -d .
+              rm "$zip"
+            fi
+          done
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
